@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 - 2026-12-05
+
+- Maroun Systems maintains Global Time Atlas. The footer, README, security contact and license name Maroun Systems (Morun Mendez Holdings, its legal entity); the retired brand's name and addresses are gone.
+- The converter can be embedded in another React application: `TimeAtlas` takes `embedded`, `language` and `storageKey` (see the README). The standalone page is unchanged.
+- The styles sit under one `.atlas` class in `src/components/atlas.css`; `globals.css` keeps only the page itself.
+- The README no longer links a live address; the app runs from any static host.
+
 ## 1.0.1 - 2026-10-23
 
 - Security: the app now builds and runs on Node.js 22.23.4, the fixed release of the Node.js security update of October 21, 2026. `nixpacks.toml` pins the Nix package set to nixos-26.05 (`da6dc0e`), which carries 22.23.4; `.nvmrc` reads 22.23.4.

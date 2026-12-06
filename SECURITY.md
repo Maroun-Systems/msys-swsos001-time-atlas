@@ -6,7 +6,7 @@ Only the latest release on `main` receives security fixes.
 
 ## Reporting a vulnerability
 
-Please report vulnerabilities privately to **info@rexiumtech.com** with the subject line `[security] global-time-atlas`.
+Please report vulnerabilities privately to **info@marounsystems.com** with the subject line `[security] global-time-atlas`.
 
 Include:
 

@@ -1,19 +1,14 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Global Time Atlas — a Rexiumtech open-source tool" width="100%" />
+  <img src="assets/banner.svg" alt="Global Time Atlas — a Maroun Systems open-source tool" width="100%" />
 </p>
 
 # Global Time Atlas
 
 <p align="center">
-  <a href="https://gtasolution.rexiumtech.com">Global Time Atlas</a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/Rexiumtech/global-time-atlas#quick-start"><img src="https://img.shields.io/badge/DOCS-QUICK_START-F5C518?style=for-the-badge" alt="Docs" /></a>
-  <a href="https://gtasolution.rexiumtech.com"><img src="https://img.shields.io/badge/LIVE-5865F2?style=for-the-badge" alt="Live app" /></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/DOCS-QUICK_START-F5C518?style=for-the-badge" alt="Docs" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-3E9B4F?style=for-the-badge" alt="License: MIT" /></a>
-  <a href="https://rexiumtech.com/#contacto"><img src="https://img.shields.io/badge/CONTACT-EA580C?style=for-the-badge" alt="Contact" /></a>
-  <a href="https://rexiumtech.com"><img src="https://img.shields.io/badge/BUILT_BY-REXIUMTECH-A855F7?style=for-the-badge" alt="Built by Rexiumtech" /></a>
+  <a href="https://www.marounsystems.com/#contacto"><img src="https://img.shields.io/badge/CONTACT-EA580C?style=for-the-badge" alt="Contact" /></a>
+  <a href="https://www.marounsystems.com"><img src="https://img.shields.io/badge/BUILT_BY-MAROUN_SYSTEMS-A855F7?style=for-the-badge" alt="Built by Maroun Systems" /></a>
 </p>
 
 A bilingual (English / Spanish), daylight-saving-aware timezone converter. Enter a date and time, pick where that moment starts, and see it translated into three independent destination views — plus live local time for 10 world cities, a searchable directory of 956 major cities, and all 195 national capitals.
@@ -72,6 +67,22 @@ npm run build
 
 The app is exported as a fully static site to `out/`. Any static host can serve it — no server runtime, database, or environment variables are required.
 
+## Embedding
+
+`src/components/atlas-app.tsx` exports `TimeAtlas` alongside the page's default `AtlasApp`. Another React application can render the converter and the city directories inside its own screen:
+
+```tsx
+import { TimeAtlas } from "./atlas-app";
+
+<TimeAtlas embedded language="es" storageKey="my-app-time-atlas" />
+```
+
+- `embedded` hides the top bar, the hero, the share link and the footer, and ignores the page's URL parameters.
+- `language` fixes the interface language (`"en"` or `"es"`); without it the visitor's choice applies.
+- `storageKey` names the `localStorage` entry that remembers the last conversion.
+
+Every style sits under the `.atlas` class in `src/components/atlas.css`, so the host page's own styles are not affected.
+
 ## Tech stack
 
 - [Next.js 16](https://nextjs.org) (App Router, static export)
@@ -92,9 +103,9 @@ Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
-## More from Rexiumtech
+## More from Maroun Systems
 
-- **[Innovation Hub](https://rexiumtech.com/hub)** — the full portfolio: AI-powered SaaS apps, service plans, and more open-source tools.
-- **[rexiumtech.com](https://rexiumtech.com)** — chatbot-powered websites and digital transformation for Latin American SMBs, live in days.
+- **[Innovation Hub](https://www.marounsystems.com/hub)** — managed services, the ERP360 apps, tailored solutions and more open-source tools.
+- **[marounsystems.com](https://www.marounsystems.com)** — technology services for businesses in Costa Rica and Latin America.
 
-Global Time Atlas is free and open source, forever. Maintained by [Rexiumtech](https://rexiumtech.com).
+Global Time Atlas is free and open source. Maintained by [Maroun Systems](https://www.marounsystems.com).

@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CalendarClock } from "lucide-react";
-import cityCatalog from "@/data/cities.json";
+import cityCatalog from "../data/cities.json";
+import "./atlas.css";
 
 type CityRecord = {
   city: string;
@@ -16,7 +17,13 @@ type CityRecord = {
 
 type PickerCity = Pick<CityRecord, "city" | "country" | "countryCode" | "zone">;
 
-type Language = "en" | "es";
+export type Language = "en" | "es";
+
+export type TimeAtlasProps = {
+  language?: Language;
+  embedded?: boolean;
+  storageKey?: string;
+};
 
 type Copy = {
   language: string;
@@ -379,13 +386,14 @@ function ZonePicker({
   );
 }
 
-export default function AtlasApp() {
+export function TimeAtlas({ language: fixedLanguage, embedded = false, storageKey = "utc-atlas-conversion" }: TimeAtlasProps) {
   const [now, setNow] = useState<Date | null>(null);
   const [conversionDate, setConversionDate] = useState("2026-08-24");
   const [conversionTime, setConversionTime] = useState("13:00");
   const [sourceZone, setSourceZone] = useState("UTC");
   const [sourceCity, setSourceCity] = useState("UTC");
-  const [language, setLanguage] = useState<Language>("en");
+  const [chosenLanguage, setLanguage] = useState<Language>("en");
+  const language = fixedLanguage ?? chosenLanguage;
   const [targetZones, setTargetZones] = useState(["America/Costa_Rica", "America/New_York", "Asia/Tokyo"]);
   const [targetCities, setTargetCities] = useState(["Costa Rica", "New York", "Tokyo"]);
   const [cityQuery, setCityQuery] = useState("");
@@ -401,8 +409,8 @@ export default function AtlasApp() {
 
   useEffect(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem("utc-atlas-conversion") || "null") as SavedState;
-      const params = new URLSearchParams(window.location.search);
+      const saved = JSON.parse(localStorage.getItem(storageKey) || "null") as SavedState;
+      const params = new URLSearchParams(embedded ? "" : window.location.search);
       if (saved) {
         if (saved.language === "es" || saved.language === "en") setLanguage(saved.language);
         if (params.get("date") || saved.date) setConversionDate(params.get("date") || saved.date!);
@@ -425,19 +433,19 @@ export default function AtlasApp() {
       /* ignore invalid local state */
     }
     setHydrated(true);
-  }, []);
+  }, [embedded, storageKey]);
 
   useEffect(() => {
     if (!hydrated) return;
     localStorage.setItem(
-      "utc-atlas-conversion",
-      JSON.stringify({ language, date: conversionDate, time: conversionTime, zone: sourceZone, city: sourceCity, targets: targetZones, targetCities })
+      storageKey,
+      JSON.stringify({ language: chosenLanguage, date: conversionDate, time: conversionTime, zone: sourceZone, city: sourceCity, targets: targetZones, targetCities })
     );
-  }, [language, conversionDate, conversionTime, sourceZone, sourceCity, targetZones, targetCities, hydrated]);
+  }, [chosenLanguage, conversionDate, conversionTime, sourceZone, sourceCity, targetZones, targetCities, hydrated, storageKey]);
 
   useEffect(() => {
-    document.documentElement.lang = language;
-  }, [language]);
+    if (!embedded) document.documentElement.lang = language;
+  }, [language, embedded]);
 
   const visibleMajorCities = majorCities.filter((city) =>
     normalizeSearch(`${city.city} ${city.country} ${city.countryCode} ${city.zone}`).includes(normalizeSearch(cityQuery))
@@ -466,7 +474,10 @@ export default function AtlasApp() {
   };
 
   return (
+    <div className={embedded ? "atlas is-embedded" : "atlas"}>
     <main className="app-shell">
+      {!embedded && (
+      <>
       <header className="topbar">
         <div className="wordmark">
           <img src="/logo.svg" alt="" className="wordmark-logo" />
@@ -504,6 +515,8 @@ export default function AtlasApp() {
           </div>
         </div>
       </section>
+      </>
+      )}
 
       <section className="converter-section">
         <div className="section-heading converter-heading">
@@ -515,9 +528,11 @@ export default function AtlasApp() {
             <div className="converter-hint">
               <CalendarClock size={15} /> {text.compare}
             </div>
-            <button type="button" className="text-button" onClick={copyLink}>
-              {copied ? text.copied : text.copyLink}
-            </button>
+            {!embedded && (
+              <button type="button" className="text-button" onClick={copyLink}>
+                {copied ? text.copied : text.copyLink}
+              </button>
+            )}
           </div>
         </div>
         <div className="converter-card">
@@ -557,7 +572,7 @@ export default function AtlasApp() {
               <article className="comparison-card" key={`${zone}-${index}`} style={{ "--accent": target?.color || "#ea795d", "--delay": `${index * 80}ms` } as React.CSSProperties}>
                 <div className="comparison-card-top">
                   <span className="comparison-number">0{index + 1}</span>
-                  <ZonePicker label={text.showIn} value={zone} cityName={targetCities[index]} language={language} onChange={(nextCity) => changeTarget(index, nextCity)} />
+                  <ZonePicker label={text.showIn} value={zone} cityName={targetCities[index] ?? ""} language={language} onChange={(nextCity) => changeTarget(index, nextCity)} />
                 </div>
                 <div className="comparison-time">{formatTime(conversionInstant, zone, { hour12: true })}</div>
                 <div className="comparison-date">{formatLongDate(conversionInstant, zone, language)}</div>
@@ -663,16 +678,23 @@ export default function AtlasApp() {
         </div>
       </section>
 
-      <footer>
-        <span>
-          © {now ? now.getFullYear() : new Date().getFullYear()} Rexiumtech. {text.rights}
-        </span>
-        <span className="footer-links">
-          <a href="https://rexiumtech.com/hub">{text.footerHub}</a>
-          <a href="https://rexiumtech.com/#contacto">{text.footerContact}</a>
-          <span>{text.browserClock}</span>
-        </span>
-      </footer>
+      {!embedded && (
+        <footer>
+          <span>
+            © {now ? now.getFullYear() : new Date().getFullYear()} Maroun Systems. {text.rights}
+          </span>
+          <span className="footer-links">
+            <a href="https://www.marounsystems.com/hub">{text.footerHub}</a>
+            <a href="https://www.marounsystems.com/#contacto">{text.footerContact}</a>
+            <span>{text.browserClock}</span>
+          </span>
+        </footer>
+      )}
     </main>
+    </div>
   );
+}
+
+export default function AtlasApp() {
+  return <TimeAtlas />;
 }
