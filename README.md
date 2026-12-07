@@ -93,9 +93,9 @@ Every style sits under the `.atlas` class in `src/components/atlas.css`, so the 
 
 All conversion logic and data live in your browser. Nothing you type is transmitted anywhere. Preferences are stored in `localStorage` under the `utc-atlas-conversion` key; clearing your browser data removes them. The interface loads its typefaces from Google Fonts; no other third-party requests are made.
 
-## Contributing
+## Contributions
 
-Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Please report security concerns privately as described in [SECURITY.md](SECURITY.md).
+Contributions are closed for now: no changes, issues or pull requests are accepted or processed, and issues and pull requests are switched off on this repository. You are free to fork the code under the MIT License. Please report security concerns privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
